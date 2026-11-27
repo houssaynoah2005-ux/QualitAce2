@@ -1,0 +1,15 @@
+
+> qualitace-v30-rc@30.0.0-rc.1 test
+> node tests/test-dashdoc-parser.js && node tests/test-dashdoc-wiring.js && node tests/test-dashdoc-write.js && node tests/test-palette-shortcuts.js && node tests/test-truck-engine.js && node tests/test-v30-appearance.js && node tests/test-v30-pilotage.js && node tests/test-v30-verify.js
+
+OK: script executeJavaScript testé sur fixture HTML (4 lignes, villes, date, vrac) et exception DOM transformée en retour structuré
+OK: chaîne IPC Dashdoc, retours structurés, message clair, aucune animation de translation des boutons Maps/Tableur
+OK: écriture réelle du tableur: données conservées, villes rapprochées du dataset, pays/CP, type véhicule, date.
+OK: palette sans contacts ajoutés par défaut, ajout sur choix explicite, persistance session et suppression croix.
+OK moteur Tetris palettes : rotation, collisions, gravité vers la droite, livraison de colonnes, combo, remorque vide, camion plein, réserve, pause, 3 modes, scores par session, partie complète.
+  IA tournée 10 m : 25col/36pal/won 18col/52pal/full 26col/37pal/won 25col/38pal/won 27col/40pal/won 26col/41pal/won 25col/35pal/won 25col/57pal/won
+  IA classique : 97 colonnes, 150 palettes, score 99464, niveau 13, combo max ×5
+OK IA : le jeu est gagnable avec les commandes du joueur ; points, niveaux, combo et délai de grâce du quai validés.
+OK V30 : validation et isolation des préférences
+OK V30 : sauvegarde, exclusion auth, audit, qualité, recherche
+OK V30 : vérification des archives et rejet des modifications

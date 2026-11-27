@@ -1,0 +1,18 @@
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const app=fs.readFileSync(path.join(__dirname,'../app/index.html'),'utf8');
+const start=app.indexOf('function qaV21WriteDashdoc'),end=app.indexOf('\nfunction qaV21Notes',start);
+const sheetStart=app.indexOf('function qaSheetNorm'),sheetEnd=app.indexOf('function qaSheetDetailLabel',sheetStart);
+const source=app.slice(sheetStart,sheetEnd)+app.slice(start,end)+';return qaV21WriteDashdoc;';
+const resolve=new Function('dataset','QA_CITY_OVERRIDES','QA_CITY_FALLBACK','qaSheetNorm','qaSheetCountry','qaSheetParse','qaSheetRecords',source);
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—-]+/g,' ').replace(/\s+/g,' ').trim();
+const country=v=>String(v||'').toUpperCase();
+const parse=raw=>{const m=String(raw||'').match(/^([A-Za-z]{2})\s*[- ]?(\d{2,5})\s+(.+)$/);return m?{country:country(m[1]),cp:m[2],city:m[3].trim(),raw}:{country:'',cp:'',city:String(raw||''),raw:String(raw||'')}};
+const records=ds=>ds.all.flatMap(r=>[['ve','cpe','pe'],['vl','cpl','pl']].map(([c,p,k])=>({city:r[c],cp:r[p],country:country(r[k])})));
+const resolveFn=resolve(()=>{}, {}, {}, norm,country,parse,records);
+let stored=[['kept']];const shipment=[{loading:'Barcelona',loadingPostcode:'08174',loadingCountry:'',delivery:'Meer',deliveryPostcode:'2321',deliveryCountry:'',date:'28/10/2026',vehicle:'Walking floor'}];
+const ds={all:[{ve:'Barcelona',cpe:'08174',pe:'ES',vl:'Meer',cpl:'2321',pl:'BE'}]};
+const rows=resolveFn(shipment,()=>stored,x=>{stored=x},ds);
+assert.deepStrictEqual(rows,[['ES 08174 Barcelona','BE 2321 Meer','Walking floor','28-oct']]);
+assert.deepStrictEqual(stored,[['kept'],rows[0]],'tests commit path that writes persistent sheet rows');
+assert.match(app,/qaV21WriteDashdoc\(data,qaSheetLoad,qaSheetSave,dataset\(\)\)/,'UI write handler must use actual writer');
+console.log('OK: écriture réelle du tableur: données conservées, villes rapprochées du dataset, pays/CP, type véhicule, date.');

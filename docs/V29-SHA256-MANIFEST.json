@@ -1,0 +1,91 @@
+{
+  "source_archive": "qualitace-tableur-v29.zip",
+  "source_archive_sha256": "91e45d3d58d69dcae5a4fafec518c3ed3e43ac043d3deabf5e912d9ab42a2cfb",
+  "original_files": [
+    {
+      "path": ".github/workflows/build.yml",
+      "sha256": "a7161205c0952360ee967c22f57e9886e8c8af0d7f3a1b21603a781cf3f0bb05",
+      "bytes": 707
+    },
+    {
+      "path": "README.md",
+      "sha256": "9e839823ca762b95278b3c9831a96b6ea551b9f71575adbf150004083774f3e0",
+      "bytes": 3506
+    },
+    {
+      "path": "README.txt",
+      "sha256": "859f09afa9b9a150efb91e075b5460d7798fb02e058b64550322fbc866155b0a",
+      "bytes": 1343
+    },
+    {
+      "path": "app/index.html",
+      "sha256": "993933ac9459fb34e6a9c07088d6489e2c2fee31da1b714d600fe66518d852ed",
+      "bytes": 597778
+    },
+    {
+      "path": "app/truck-game.js",
+      "sha256": "1e1c9e09077447a6c547c622de4a991bc8de03186ec1ff64049522e7572305f7",
+      "bytes": 46553
+    },
+    {
+      "path": "build/icon.ico",
+      "sha256": "146ce523d5e7711d38c7c88a932d8d372700531a9fca768aaa67b99a13d750ac",
+      "bytes": 86108
+    },
+    {
+      "path": "build/icon.png",
+      "sha256": "f60270772ff4e758ffb415d19ca3ad1a87948a8a84bb29c9717ca6fabdbe6585",
+      "bytes": 140362
+    },
+    {
+      "path": "main.js",
+      "sha256": "f4f9c7ace983916fc992ac62669d03892693bd9b181061912d22195d86878b33",
+      "bytes": 38417
+    },
+    {
+      "path": "package.json",
+      "sha256": "f502f46283d275db2fe5077083ebb8f6ff6a620f8fbcf05ff467370e7f824c62",
+      "bytes": 1413
+    },
+    {
+      "path": "preload.js",
+      "sha256": "ef1947b09e0d566a8a9eabcfc78375a70cd81b07fa785ea33cbaa8e60b9e56b5",
+      "bytes": 3264
+    },
+    {
+      "path": "scripts/check-tour-selectors.js",
+      "sha256": "7f127db260b684bec0300b65b4ace95e8ac2004fdf9953ef9ae4226cbc5f287d",
+      "bytes": 658
+    },
+    {
+      "path": "tests/dashdoc-fixture.html",
+      "sha256": "706343c75a7e0ffa06c27a0c69d91f6b6bcadf1dff46970499349f19b02efead",
+      "bytes": 1110
+    },
+    {
+      "path": "tests/test-dashdoc-parser.js",
+      "sha256": "97376e95348d1f9470c92dcfcd28d83ea594efee6095fc89f8bfb20ddc64dc1c",
+      "bytes": 4702
+    },
+    {
+      "path": "tests/test-dashdoc-wiring.js",
+      "sha256": "3d0552a400fb0bb96f727dceb2cf6c99799533b368186d5c6dd5237c4563f24d",
+      "bytes": 2177
+    },
+    {
+      "path": "tests/test-dashdoc-write.js",
+      "sha256": "09e3292a9a8df36966fc5baa7320912a8abec452de10ed947eeb263c31e327ef",
+      "bytes": 2028
+    },
+    {
+      "path": "tests/test-palette-shortcuts.js",
+      "sha256": "676920a2dc8647b3c250ee22ae4225525983b79aef337b138fe7a6df95c00902",
+      "bytes": 1122
+    },
+    {
+      "path": "tests/test-truck-engine.js",
+      "sha256": "26f652f185aa88b0b9acfae16bcac5eeebeb89d1e88ede7f2da437ef6bb1007b",
+      "bytes": 11666
+    }
+  ]
+}

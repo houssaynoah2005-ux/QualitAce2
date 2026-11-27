@@ -1,0 +1,4 @@
+'use strict';
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),{eligible}=require('./safety');
+function verify(dest,id){if(typeof id!=='string'||!/^\d{4}-\d{2}-\d{2}T[\dZ-]+-[a-f0-9]{8}$/.test(id))throw Error('Identifiant invalide');const dir=path.join(dest,id);if(!fs.lstatSync(dir).isDirectory())throw Error('Archive invalide');const m=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8'));if(m.id!==id||!Array.isArray(m.files))throw Error('Manifeste invalide');const seen=new Set();for(const f of m.files){if(!eligible(f.name)||seen.has(f.name))throw Error('Nom interdit ou répété');seen.add(f.name);const p=path.join(dir,f.name);if(!fs.lstatSync(p).isFile())throw Error('Fichier invalide');const b=fs.readFileSync(p);if(b.length!==f.bytes||crypto.createHash('sha256').update(b).digest('hex')!==f.sha256)throw Error('Empreinte incorrecte : '+f.name);JSON.parse(b.toString('utf8'));}return {id,count:seen.size};}
+module.exports={verify};

@@ -1,0 +1,57 @@
+{
+  "name": "qualitace-v30-rc",
+  "version": "30.0.0-rc.1",
+  "description": "QualitAce TEST (copie de test, ind\u00e9pendante de la version normale)",
+  "main": "main.js",
+  "author": "ACE-TRANS",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable",
+    "test": "node tests/test-dashdoc-parser.js && node tests/test-dashdoc-wiring.js && node tests/test-dashdoc-write.js && node tests/test-palette-shortcuts.js && node tests/test-truck-engine.js && node tests/test-v30-appearance.js && node tests/test-v30-pilotage.js && node tests/test-v30-verify.js"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.acetrans.qualitace.v30rc",
+    "productName": "QualitAce V30 RC",
+    "publish": null,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "build/icon.ico",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

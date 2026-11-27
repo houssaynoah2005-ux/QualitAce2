@@ -1,0 +1,34 @@
+name: Compiler QualitAce (Windows)
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Récupérer les fichiers du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Tester le projet
+        run: npm test
+
+      - name: Compiler l'application Windows
+        run: npm run build
+
+      - name: Mettre le résultat à disposition (installeur + version portable)
+        uses: actions/upload-artifact@v4
+        with:
+          name: QualitAce-Windows
+          path: |
+            dist/*.exe

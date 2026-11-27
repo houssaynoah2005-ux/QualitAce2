@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const eligible=n=>/^qa2_(?:prefs|lib_(?:client|fournisseur)|rows_[\w-]+|attf_[\w-]+)\.json$/.test(n);
+function scan(root){return fs.readdirSync(root).filter(eligible).sort().map(name=>{const p=path.join(root,name);if(!fs.lstatSync(p).isFile())throw Error('Fichier non ordinaire : '+name);const data=fs.readFileSync(p);return {name,data,sha256:hash(data)};});}
+function snapshot(root,dest){const before=scan(root);const id=new Date().toISOString().replace(/[:.]/g,'-')+'-'+crypto.randomBytes(4).toString('hex');fs.mkdirSync(dest,{recursive:true});const tmp=path.join(dest,id+'.partial');fs.mkdirSync(tmp);try{for(const f of before)fs.writeFileSync(path.join(tmp,f.name),f.data,{flag:'wx'});const after=scan(root);if(JSON.stringify(before.map(f=>[f.name,f.sha256]))!==JSON.stringify(after.map(f=>[f.name,f.sha256])))throw Error('Données modifiées pendant la copie ; réessayez.');const manifest={id,at:new Date().toISOString(),files:before.map(({name,sha256,data})=>({name,sha256,bytes:data.length}))};fs.writeFileSync(path.join(tmp,'manifest.json'),JSON.stringify(manifest,null,2));fs.renameSync(tmp,path.join(dest,id));return manifest;}catch(e){fs.rmSync(tmp,{recursive:true,force:true});throw e;}}
+function list(dest){if(!fs.existsSync(dest))return [];return fs.readdirSync(dest).filter(n=>!n.endsWith('.partial')).sort().reverse().map(id=>{try{const m=JSON.parse(fs.readFileSync(path.join(dest,id,'manifest.json'),'utf8'));return {id,at:m.at,count:m.files.length};}catch{return null;}}).filter(Boolean);}
+function audit(dest,key,action){if(!eligible(key+'.json'))return;fs.mkdirSync(dest,{recursive:true});fs.appendFileSync(path.join(dest,'audit.jsonl'),JSON.stringify({at:new Date().toISOString(),key,action})+'\n');}
+function history(dest){try{return fs.readFileSync(path.join(dest,'audit.jsonl'),'utf8').trim().split('\n').slice(-100).map(s=>JSON.parse(s)).reverse();}catch{return [];}}
+module.exports={snapshot,list,audit,history,eligible};
